@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>KJ 秘書デスク</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182130" media="(prefers-color-scheme: dark)">
+<meta name="description" content="スマホから秘書に依頼を出して、対応状況を追えるアプリ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="秘書デスク">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ログイン -->
+<section id="login-view" class="login" hidden>
+  <div class="login__card">
+    <div class="login__brand">
+      <img src="/icons/icon.svg" alt="" width="56" height="56">
+      <h1>KJ 秘書デスク</h1>
+      <p>スマホから秘書に依頼を出せます</p>
+    </div>
+    <form id="login-form" novalidate>
+      <label for="login-email">メールアドレス</label>
+      <input id="login-email" name="email" type="email" inputmode="email"
+             autocomplete="username" autocapitalize="none" spellcheck="false" required>
+
+      <label for="login-password">パスワード</label>
+      <input id="login-password" name="password" type="password"
+             autocomplete="current-password" required>
+
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit">ログイン</button>
+    </form>
+  </div>
+</section>
+
+<!-- アプリ本体 -->
+<div id="app-view" hidden>
+  <header class="appbar">
+    <button id="back-btn" class="appbar__back" type="button" aria-label="戻る" hidden>‹</button>
+    <h1 id="appbar-title" class="appbar__title">依頼一覧</h1>
+    <span id="appbar-role" class="badge badge--role"></span>
+  </header>
+
+  <main id="main">
+    <!-- 一覧 -->
+    <section id="list-view" class="view" hidden>
+      <div id="filters" class="chips" role="tablist" aria-label="絞り込み"></div>
+      <div id="list" class="list"></div>
+      <p id="list-empty" class="empty" hidden>該当する依頼はありません。</p>
+    </section>
+
+    <!-- 新規依頼 -->
+    <section id="new-view" class="view" hidden>
+      <form id="new-form" class="form" novalidate>
+        <label for="new-title">何をお願いしますか？ <span class="req">必須</span></label>
+        <input id="new-title" name="title" type="text" maxlength="120"
+               placeholder="例）来週の役員会の日程調整" required>
+
+        <label for="new-body">詳しい内容</label>
+        <textarea id="new-body" name="body" rows="5" maxlength="4000"
+                  placeholder="参加者、希望日時、場所、参考リンクなど"></textarea>
+
+        <label for="new-category">カテゴリ</label>
+        <select id="new-category" name="category"></select>
+
+        <label for="new-priority">優先度</label>
+        <div id="new-priority" class="segmented" role="radiogroup" aria-label="優先度"></div>
+
+        <label for="new-due">希望期限</label>
+        <input id="new-due" name="due_on" type="date">
+
+        <p id="new-error" class="form-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">この内容で依頼する</button>
+      </form>
+    </section>
+
+    <!-- 詳細 -->
+    <section id="detail-view" class="view" hidden>
+      <div id="detail"></div>
+    </section>
+
+    <!-- アカウント -->
+    <section id="account-view" class="view" hidden>
+      <div class="card">
+        <h2 id="account-name" class="card__title"></h2>
+        <p id="account-email" class="muted"></p>
+        <p id="account-role" class="muted"></p>
+      </div>
+      <div class="card">
+        <h2 class="card__title">ホーム画面に追加</h2>
+        <p class="muted">
+          iPhone は共有ボタン →「ホーム画面に追加」、Android は︙メニュー →「アプリをインストール」で
+          アプリのように起動できます。
+        </p>
+      </div>
+      <button id="logout-btn" class="btn btn--ghost btn--block" type="button">ログアウト</button>
+    </section>
+  </main>
+
+  <nav id="tabbar" class="tabbar">
+    <button class="tabbar__item" type="button" data-tab="list">
+      <span class="tabbar__icon" aria-hidden="true">☰</span>
+      <span class="tabbar__label">依頼</span>
+      <span id="tab-badge" class="tabbar__badge" hidden></span>
+    </button>
+    <button class="tabbar__item" type="button" data-tab="new">
+      <span class="tabbar__icon" aria-hidden="true">＋</span>
+      <span class="tabbar__label">新規依頼</span>
+    </button>
+    <button class="tabbar__item" type="button" data-tab="account">
+      <span class="tabbar__icon" aria-hidden="true">◔</span>
+      <span class="tabbar__label">アカウント</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

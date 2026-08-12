@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="KJ 秘書デスク">
+  <rect width="512" height="512" rx="112" fill="#1f3a5f"/>
+  <rect x="136" y="104" width="240" height="304" rx="28" fill="#ffffff"/>
+  <rect x="208" y="72" width="96" height="64" rx="20" fill="#c9d6e6"/>
+  <rect x="176" y="196" width="160" height="20" rx="10" fill="#8fa5c0"/>
+  <rect x="176" y="248" width="120" height="20" rx="10" fill="#c2cedd"/>
+  <path d="M180 322l38 38 74-82" fill="none" stroke="#1f3a5f" stroke-width="26"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
